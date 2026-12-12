@@ -1,0 +1,458 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #2d4f80;
+    --teal: #29a69b;
+    --page: #f1f3f5;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--page);
+    color: #30343b;
+    line-height: 1.6;
+}
+
+.page-wrapper {
+    width: min(1440px, 100%);
+    min-height: 100vh;
+    margin: auto;
+    padding: 16px;
+}
+
+/* HEADER */
+.header {
+    min-height: 76px;
+    padding: 14px 24px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 26px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.hamburger-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* LAYOUT */
+.page-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    grid-template-areas: "sidebar main promo";
+    gap: 16px;
+    padding: 20px 0;
+    min-height: 75vh;
+}
+
+.sidebar-kiri,
+.konten-utama,
+.widget-promo {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* SIDEBAR */
+.sidebar-kiri {
+    grid-area: sidebar;
+    background: #269f94;
+    color: white;
+    height: max-content;
+}
+
+.sidebar-kiri ul {
+    list-style: none;
+    margin-top: 12px;
+}
+
+.sidebar-kiri li {
+    margin: 12px 0;
+}
+
+.sidebar-kiri a {
+    color: white;
+    text-decoration: none;
+}
+
+/* KONTEN */
+.konten-utama {
+    grid-area: main;
+    background: white;
+    min-width: 0;
+}
+
+.konten-utama h2 {
+    margin-bottom: 18px;
+    font-size: 1.35rem;
+}
+
+/* HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 24px;
+    background: #edf3fa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hero > div {
+    padding: 24px;
+}
+
+.hero img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    color: var(--navy);
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--teal);
+}
+
+.hero-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 15px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* INFORMASI */
+.info-strip {
+    padding: 16px;
+    margin-bottom: 24px;
+    background: #f6f8fa;
+    border-left: 4px solid var(--teal);
+}
+
+/* GAMBAR KARTU */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e3e6e9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 12px;
+}
+
+.card h3 {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.card p {
+    color: #62676d;
+    font-size: 14px;
+}
+
+/* PROMO */
+.widget-promo {
+    grid-area: promo;
+    background: #f6a34e;
+    color: white;
+    height: max-content;
+}
+
+.promo-box {
+    margin-top: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ffffff66;
+}
+
+/* FOOTER */
+.footer {
+    background: #233d61;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* TOMBOL CHAT */
+.chat-launcher {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    padding: 13px 20px;
+    border: 2px solid white;
+    border-radius: 30px;
+    background: var(--navy);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #0003;
+}
+
+/* JENDELA CHAT */
+.chat-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 92px;
+    z-index: 1001;
+    width: min(395px, calc(100vw - 28px));
+    height: min(560px, calc(100vh - 125px));
+    min-height: 390px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px #0004;
+}
+
+.chat-widget.open {
+    display: flex;
+}
+
+/* HEADER CHAT */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 17px;
+    background: var(--navy);
+    color: white;
+}
+
+.chat-header h2 {
+    font-size: 16px;
+}
+
+.online-status {
+    color: #c8f5df;
+    font-size: 12px;
+}
+
+.chat-close {
+    border: none;
+    background: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* PESAN */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 16px;
+    background: #fbfcfe;
+}
+
+.message {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: #e8edf5;
+    color: #303b4c;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: var(--navy);
+    color: white;
+}
+
+/* PERTANYAAN CEPAT */
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 12px 5px;
+    background: white;
+}
+
+.quick-replies button {
+    padding: 6px 11px;
+    border: 1px solid #aab8c9;
+    border-radius: 20px;
+    background: white;
+    color: #354b66;
+    cursor: pointer;
+}
+
+/* INPUT CHAT */
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 13px;
+}
+
+.chat-input-area input {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 13px;
+    border: 1px solid #aeb8c5;
+    border-radius: 24px;
+    outline: none;
+}
+
+.chat-input-area button {
+    padding: 0 17px;
+    border: none;
+    border-radius: 24px;
+    background: var(--navy);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* TABLET */
+@media (max-width: 1023px) {
+    .page-layout {
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas:
+            "sidebar main"
+            "promo main";
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* SMARTPHONE */
+@media (max-width: 680px) {
+    .page-wrapper {
+        padding: 0;
+    }
+
+    .header {
+        padding: 13px 18px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        flex-direction: column;
+        padding: 15px;
+        background: var(--navy);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 10px 0;
+    }
+
+    .hamburger-btn {
+        display: block;
+    }
+
+    .page-layout {
+        display: flex;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero img {
+        height: 180px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .card img {
+        height: 115px;
+    }
+
+    .chat-launcher {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .chat-widget {
+        right: 10px;
+        bottom: 78px;
+        width: calc(100vw - 20px);
+        height: min(560px, calc(100vh - 100px));
+    }
+}
+
+@media (max-width: 380px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
